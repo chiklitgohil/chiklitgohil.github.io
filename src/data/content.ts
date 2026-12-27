@@ -19,9 +19,9 @@ export interface Work {
 }
 
 export const about = [
-  "Good day! I am Chiklit Gohil, a second-year ICT-CS student at DA-IICT, where my journey began after moving to India. I was introduced to computers as soon as I could speak, and over time that curiosity grew into a deep passion for problem-solving. I do not pursue coding to check a box; I pursue it out of genuine passion, the same curiosity that made me dismantle toys as a child just to discover how they worked.",
-  "I specialize in tackling problems, both in computer science and in life, because I enjoy understanding systems and finding solutions. Over the years, I have immersed myself in personal projects, internships, and freelance work, always trying to build tools and applications that solve real challenges I care about.",
-  "Computer science is not just a field of study for me; it is a mindset. I thrive on learning fast, staying busy, and pushing myself to the next level. I approach every project as an opportunity to grow, experiment, and create meaningful solutions.",
+  "Good day! I am Chiklit Gohil. I study ICT-CS at DA-IICT, grew up in Ghana, and took my toys apart as a child to see how they worked. Few of them worked afterwards.",
+  "I am not your usual adjective spammer, so here is my method instead. I become interested in something, read the research on it, and am then difficult to have lunch with. So far this has happened with machine learning, how children learn to read, lucid dreaming, Stoicism, house plants, why baby animals are cute, and rollerball pens. The pens were the most serious. I write only with a Pilot V5, which does not smudge, even underwater. The pen is waterproof. I am not.",
+  "Machine learning is the one I intend to do for a living. In the meantime I build software, usually in response to a small personal grievance. One of these was copying and pasting. Another was every to-do app I had ever tried.",
 ];
 
 export const projects: Project[] = [
