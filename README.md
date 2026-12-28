@@ -30,7 +30,7 @@ below them.
 | YouTube video | `templates/video.md`     | `src/content/posts/youtube/my-video.md` |
 
 - **Edit:** change the file. **Remove:** delete it, or add `draft: true` to hide it.
-- **Order:** projects and jobs sort by `order`, lowest first. Everything else is newest first.
+- **Order:** projects and jobs sort by `order`, lowest first. Everything else is newest first. A video can also have an `order`; those without one go to the front.
 - **Homepage:** shows projects and jobs with `featured: true`.
 - **Page headings, intros, bio and contact text:** `src/content/pages`.
 - **Name, email, nav and social links:** `src/data/site.ts`.

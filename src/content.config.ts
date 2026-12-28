@@ -76,7 +76,14 @@ const tweets = defineCollection({
 /** The Markdown body is an optional note under the video. */
 const videos = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/posts/youtube" }),
-  schema: z.strictObject({ title: z.string(), url: youtubeLink, date: z.date(), draft }),
+  schema: z.strictObject({
+    title: z.string(),
+    url: youtubeLink,
+    date: z.date(),
+    /** Position in the row, lowest first. Videos without one come first, newest first. */
+    order: z.number().default(0),
+    draft,
+  }),
 });
 
 const pageHeader = {
