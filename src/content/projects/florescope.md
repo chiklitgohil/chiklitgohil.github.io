@@ -1,8 +1,8 @@
 ---
 name: Florescope - The Harvest AI
 role: CNN
-order: 3
-featured: true
+order: 6
+featured: false
 technologies: [HTML/CSS, PyTorch, JavaScript, NumPy]
 video: https://www.youtube.com/watch?v=4CEjLZza6Jg
 ---
