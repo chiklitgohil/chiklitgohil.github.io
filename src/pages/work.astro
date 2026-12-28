@@ -3,16 +3,18 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactFooter from "@components/ContactFooter.astro";
 import SectionIntro from "@components/SectionIntro.astro";
 import WorkCard from "@components/WorkCard.astro";
-import { work } from "@data/content";
+import { getEntry, render } from "astro:content";
+import { getWork } from "../utils/content";
+
+const page = (await getEntry("pages", "work"))!;
+const { title, eyebrow, seoDescription } = page.data;
+const { Content } = await render(page);
+const work = await getWork();
 ---
 
-<BaseLayout title="Work" description="Work experience by Chiklit Gohil.">
+<BaseLayout title={title} description={seoDescription}>
   <main class="pt-16">
-    <SectionIntro
-      title="Work"
-      eyebrow="Experience"
-      description="Internships and freelance work that shaped how I think about products, clients, teams, and code."
-    />
+    <SectionIntro title={title} eyebrow={eyebrow}><Content /></SectionIntro>
     <div class="grid gap-4">
       {work.map((item) => <WorkCard item={item} />)}
     </div>

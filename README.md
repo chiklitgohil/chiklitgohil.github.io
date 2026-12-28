@@ -14,3 +14,28 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## How to update this site
+
+All content is Markdown in `src/content`. To add something, copy a template into
+the right folder, fill in the fields between the `---` lines, and write the text
+below them.
+
+| To add a      | Copy                     | To                                    |
+| ------------- | ------------------------ | ------------------------------------- |
+| Project       | `templates/project.md`   | `src/content/projects/my-project.md`  |
+| Job           | `templates/work.md`      | `src/content/work/my-job.md`          |
+| Blog post     | `templates/blog-post.md` | `src/content/blog/my-post/index.md`   |
+| Tweet         | `templates/tweet.md`     | `src/content/posts/twitter/my-tweet.md` |
+| YouTube video | `templates/video.md`     | `src/content/posts/youtube/my-video.md` |
+
+- **Edit:** change the file. **Remove:** delete it, or add `draft: true` to hide it.
+- **Order:** projects and jobs sort by `order`, lowest first. Everything else is newest first.
+- **Homepage:** shows projects and jobs with `featured: true`.
+- **Page headings, intros, bio and contact text:** `src/content/pages`.
+- **Name, email, nav and social links:** `src/data/site.ts`.
+- **Posts page:** it and its nav link appear once a tweet or video is published.
+
+Run `npm run dev` to preview. Pushing to `main` publishes the site. If a field is
+missing or misspelled, the build fails with the file and field name, and the live
+site stays as it was. Wrap a value in "double quotes" if it contains a colon.

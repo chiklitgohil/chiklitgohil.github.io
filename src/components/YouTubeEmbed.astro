@@ -1,0 +1,22 @@
+---
+import { youtubeId } from "../utils/links";
+
+interface Props {
+  /** Any normal YouTube link. */
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+---
+
+<div class="mt-4 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
+  <iframe
+    class="aspect-video w-full"
+    src={`https://www.youtube-nocookie.com/embed/${youtubeId(url)}?mute=1`}
+    loading="lazy"
+    title={`${title} video`}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen></iframe>
+</div>

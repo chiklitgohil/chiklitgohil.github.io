@@ -2,6 +2,7 @@
 interface Props {
   title: string;
   eyebrow?: string;
+  /** Plain text. For Markdown, pass it as the slot instead. */
   description?: string;
   href?: string;
   linkLabel?: string;
@@ -15,6 +16,7 @@ const { title, eyebrow, description, href, linkLabel } = Astro.props;
     {eyebrow && <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-yellow-300">{eyebrow}</p>}
     <h2 class="text-xl font-semibold text-white sm:text-2xl">{title}</h2>
     {description && <p class="mt-2 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">{description}</p>}
+    {Astro.slots.has("default") && <div class="rich-text mt-2 flex max-w-2xl flex-col gap-3 text-base leading-7 text-zinc-400 sm:text-lg"><slot /></div>}
   </div>
   {
     href && linkLabel && (

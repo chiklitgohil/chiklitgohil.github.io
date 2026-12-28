@@ -1,0 +1,86 @@
+---
+/**
+ * X's original embed. The tweet's text is shown until the embed has loaded,
+ * and stays if X is blocked, down, or the tweet was deleted.
+ */
+import { render, type CollectionEntry } from "astro:content";
+import { formatDate } from "../utils/date";
+import { parseTweet } from "../utils/links";
+
+interface Props {
+  tweet: CollectionEntry<"tweets">;
+}
+
+const { tweet } = Astro.props;
+const { url, date } = tweet.data;
+const { handle, id } = parseTweet(url)!;
+const { Content } = await render(tweet);
+---
+
+{/* scheme-light: otherwise the browser paints white corners behind the embed. */}
+<div data-tweet-id={id} class="[&_iframe]:scheme-light">
+  <blockquote class="rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 shadow-lg shadow-black/10 sm:p-5">
+    <div class="rich-text flex flex-col gap-3 whitespace-pre-line text-base leading-7 text-zinc-300">
+      <Content />
+    </div>
+    <a class="mt-4 inline-block text-sm text-zinc-400 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white" href={url} target="_blank" rel="noreferrer">
+      @{handle}, <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </a>
+  </blockquote>
+</div>
+
+<script>
+  interface Twttr {
+    ready(callback: (twttr: Twttr) => void): void;
+    widgets: {
+      createTweet(id: string, target: HTMLElement, options: Record<string, unknown>): Promise<HTMLElement | undefined>;
+    };
+  }
+
+  let loading: Promise<Twttr> | undefined;
+
+  function loadX() {
+    loading ??= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.onload = () => {
+        const { twttr } = window as unknown as { twttr?: Twttr };
+        twttr ? twttr.ready(resolve) : reject(new Error("X did not load"));
+      };
+      script.onerror = reject;
+      document.head.append(script);
+    });
+    return loading;
+  }
+
+  async function embed(tweet: HTMLElement) {
+    const target = document.createElement("div");
+    tweet.append(target);
+    try {
+      const twttr = await loadX();
+      const embedded = await twttr.widgets.createTweet(tweet.dataset.tweetId!, target, {
+        theme: "dark",
+        dnt: true,
+        align: "center",
+      });
+      if (embedded) tweet.querySelector("blockquote")?.remove();
+      else target.remove();
+    } catch {
+      target.remove();
+    }
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        embed(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: "300px" },
+  );
+
+  document.querySelectorAll("[data-tweet-id]").forEach((tweet) => observer.observe(tweet));
+</script>

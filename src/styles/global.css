@@ -57,6 +57,26 @@ details summary::-webkit-details-marker {
 }
 
 @layer components {
+/* Short Markdown text on cards and page intros. Articles use .prose-lite. */
+.rich-text a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #fde047;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.rich-text ul,
+.rich-text ol {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.rich-text ol {
+  list-style: decimal;
+}
+
 .prose-lite {
   color: #d4d4d8;
 }

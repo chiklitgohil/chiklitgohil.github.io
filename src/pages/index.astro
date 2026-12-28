@@ -5,45 +5,34 @@ import ProfileIntro from "@components/ProfileIntro.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import SectionIntro from "@components/SectionIntro.astro";
 import WorkCard from "@components/WorkCard.astro";
-import { about, projects, work } from "@data/content";
+import { getEntry, render } from "astro:content";
+import { getProjects, getWork } from "../utils/content";
+
+const home = (await getEntry("homePage", "home"))!;
+const { Content } = await render(home);
+const projects = (await getProjects()).filter(({ data }) => data.featured);
+const work = (await getWork()).filter(({ data }) => data.featured);
 ---
 
 <BaseLayout>
   <main>
     <ProfileIntro />
 
-    <section class="flex flex-col gap-3 text-base leading-7 text-zinc-300 sm:gap-4 sm:text-lg sm:leading-8">
-      {about.map((paragraph) => <p>{paragraph}</p>)}
-      <p>
-        I am happiest thinking something through with another person before either of us knows where it is going. If that sounds like a reasonable use of an afternoon,{" "}
-        <a class="font-medium text-white underline decoration-yellow-300 decoration-2 underline-offset-4" href="#contact">please write</a>. We could have lunch.
-      </p>
-      <p>I can only cook one dish.</p>
+    <section class="rich-text flex flex-col gap-3 text-base leading-7 text-zinc-300 sm:gap-4 sm:text-lg sm:leading-8">
+      <Content />
     </section>
 
     <section id="projects">
-      <SectionIntro
-        title="Projects"
-        eyebrow="Selected work"
-        description="Welcome to the things I have been tinkering with."
-        href="/projects"
-        linkLabel="All projects"
-      />
+      <SectionIntro {...home.data.projects} href="/projects" />
       <div class="grid gap-4">
-        {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
+        {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
 
     <section id="work">
-      <SectionIntro
-        title="Work"
-        eyebrow="Experience"
-        description="A mix of internships, freelance projects, and hands-on web and AI work."
-        href="/work"
-        linkLabel="Full work history"
-      />
+      <SectionIntro {...home.data.work} href="/work" />
       <div class="grid gap-4">
-        {work.slice(0, 2).map((item) => <WorkCard item={item} />)}
+        {work.map((item) => <WorkCard item={item} />)}
       </div>
     </section>
   </main>

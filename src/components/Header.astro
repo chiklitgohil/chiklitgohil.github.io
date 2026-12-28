@@ -1,6 +1,12 @@
 ---
 import Icon from "./Icon.astro";
 import { navItems, site } from "@data/site";
+import { hasPosts } from "../utils/content";
+
+const showPosts = await hasPosts();
+const items = navItems.filter((item) => item.href !== "/posts" || showPosts);
+// Six links only fit with tighter spacing, and only from the md breakpoint up.
+const compact = items.length > 5;
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -12,7 +18,7 @@ const isActive = (href: string) =>
     <button
       id="mobile-menu-open"
       type="button"
-      class="flex cursor-pointer items-center py-3 transition-colors hover:text-zinc-100 sm:hidden"
+      class:list={["flex cursor-pointer items-center py-3 transition-colors hover:text-zinc-100", compact ? "md:hidden" : "sm:hidden"]}
       aria-label="Open navigation"
       aria-controls="mobile-menu"
       aria-expanded="false"
@@ -20,11 +26,11 @@ const isActive = (href: string) =>
       <Icon name="menu" class="h-[18px] w-[18px]" />
     </button>
 
-    <div class="hidden items-center gap-6 sm:flex">
+    <div class:list={["hidden items-center", compact ? "gap-4 md:flex" : "gap-6 sm:flex"]}>
       {
-        navItems.map((item) => (
+        items.map((item) => (
           <a
-            class="relative flex items-center gap-2 py-3 pr-1 text-sm transition-colors hover:text-zinc-100 sm:text-base"
+            class:list={["relative flex items-center gap-2 py-3 pr-1 text-sm transition-colors hover:text-zinc-100", !compact && "sm:text-base"]}
             href={item.href}
             aria-current={isActive(item.href) ? "page" : undefined}
           >
@@ -39,7 +45,7 @@ const isActive = (href: string) =>
     </div>
 
     <a
-      class="relative flex items-center gap-2 py-3 pr-1 text-sm transition-colors hover:text-zinc-100 sm:text-base"
+      class:list={["relative flex items-center gap-2 whitespace-nowrap py-3 pr-1 text-sm transition-colors hover:text-zinc-100", !compact && "sm:text-base"]}
       href={`mailto:${site.email}`}
     >
       <Icon name="message" class="h-4 w-4" />
@@ -65,7 +71,7 @@ const isActive = (href: string) =>
     </button>
     <div class="flex flex-col gap-5">
       {
-        navItems.map((item) => (
+        items.map((item) => (
           <a class="flex items-center gap-3 text-2xl font-semibold" href={item.href}>
             <Icon name={item.icon} class="h-6 w-6 text-yellow-300" />
             {item.label}

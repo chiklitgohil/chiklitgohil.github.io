@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactFooter from "@components/ContactFooter.astro";
 import Icon from "@components/Icon.astro";
@@ -7,18 +7,18 @@ import SectionIntro from "@components/SectionIntro.astro";
 import TagList from "@components/TagList.astro";
 import { formatDate } from "../../utils/date";
 
+const page = (await getEntry("pages", "blog"))!;
+const { title, eyebrow, seoDescription } = page.data;
+const { Content } = await render(page);
+
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 ---
 
-<BaseLayout title="Blog" description="Markdown-powered writing by Chiklit Gohil.">
+<BaseLayout title={title} description={seoDescription}>
   <main class="pt-16">
-    <SectionIntro
-      title="Blog"
-      eyebrow="Writing"
-      description="Notes on projects, computer science, AI experiments, and the lessons that come from building things."
-    />
+    <SectionIntro title={title} eyebrow={eyebrow}><Content /></SectionIntro>
     <div class="grid gap-4">
       {
         posts.map((post) => (
