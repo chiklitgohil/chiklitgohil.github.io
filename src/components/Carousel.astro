@@ -1,0 +1,76 @@
+---
+/**
+ * A titled row of cards that scrolls sideways, by swipe or with the buttons.
+ * Each direct child of the slot is one card. The buttons only show when the
+ * cards do not all fit.
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  moreHref: string;
+  moreLabel: string;
+  /** Cards side by side on a large screen. */
+  perView: 2 | 3;
+}
+
+const { title, moreHref, moreLabel, perView } = Astro.props;
+const buttonClass =
+  "cursor-pointer rounded-full border border-zinc-700 bg-zinc-800 p-2.5 text-zinc-200 transition-colors hover:border-yellow-300/70 hover:text-white disabled:cursor-default disabled:border-zinc-800 disabled:text-zinc-600";
+---
+
+<section class="mt-14 sm:mt-16" data-carousel>
+  <div class="mb-5 flex min-h-10 items-center justify-between gap-5">
+    <h2 class="text-xl font-semibold text-white sm:text-2xl">{title}</h2>
+    <div class="flex gap-2" data-buttons hidden>
+      <button type="button" class={buttonClass} data-step="-1" aria-label={`Previous on ${title}`}>
+        <Icon name="arrow-right" class="h-4 w-4 rotate-180" />
+      </button>
+      <button type="button" class={buttonClass} data-step="1" aria-label={`Next on ${title}`}>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    class:list={[
+      "flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-smooth rounded-xl [scrollbar-width:none] motion-reduce:scroll-auto",
+      "*:w-[88%] *:shrink-0 *:snap-start sm:*:w-[calc((100%-1rem)/2)]",
+      perView === 3 && "lg:*:w-[calc((100%-2rem)/3)]",
+    ]}
+    data-track
+    role="region"
+    aria-label={title}
+    tabindex="0"
+  >
+    <slot />
+  </div>
+
+  <a class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white" href={moreHref} target="_blank" rel="noreferrer">
+    {moreLabel}
+    <Icon name="external" class="h-3.5 w-3.5" />
+  </a>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-track]")!;
+    const buttons = carousel.querySelector<HTMLElement>("[data-buttons]")!;
+    const [previous, next] = buttons.querySelectorAll("button");
+
+    function update() {
+      const end = track.scrollWidth - track.clientWidth;
+      buttons.hidden = end <= 1;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= end - 1;
+    }
+
+    for (const button of [previous, next]) {
+      button.addEventListener("click", () => {
+        track.scrollBy({ left: Number(button.dataset.step) * track.clientWidth });
+      });
+    }
+    track.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
+</script>

@@ -73,16 +73,16 @@ const { Content } = await render(tweet);
     }
   }
 
+  // The tweets sit in one row, so load them all once any of them is near the
+  // screen. Otherwise each would only start loading after it is scrolled to.
+  const tweets = [...document.querySelectorAll<HTMLElement>("[data-tweet-id]")];
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        embed(entry.target as HTMLElement);
-      }
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      tweets.forEach(embed);
     },
     { rootMargin: "300px" },
   );
-
-  document.querySelectorAll("[data-tweet-id]").forEach((tweet) => observer.observe(tweet));
+  tweets.forEach((tweet) => observer.observe(tweet));
 </script>

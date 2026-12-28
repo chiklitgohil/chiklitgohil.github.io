@@ -5,12 +5,13 @@ interface Props {
   /** Any normal YouTube link. */
   url: string;
   title: string;
+  class?: string;
 }
 
-const { url, title } = Astro.props;
+const { url, title, class: className = "mt-4" } = Astro.props;
 ---
 
-<div class="mt-4 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950">
+<div class:list={["overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950", className]}>
   <iframe
     class="aspect-video w-full"
     src={`https://www.youtube-nocookie.com/embed/${youtubeId(url)}?mute=1`}

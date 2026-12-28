@@ -5,8 +5,8 @@
  */
 import { getEntry, render } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
+import Carousel from "@components/Carousel.astro";
 import ContactFooter from "@components/ContactFooter.astro";
-import Icon from "@components/Icon.astro";
 import SectionIntro from "@components/SectionIntro.astro";
 import TweetEmbed from "@components/TweetEmbed.astro";
 import YouTubeEmbed from "@components/YouTubeEmbed.astro";
@@ -26,53 +26,37 @@ const videos = await Promise.all(
   (await getVideos()).map(async (video) => ({ ...video.data, hasNote: !!video.body?.trim(), Note: (await render(video)).Content })),
 );
 const profile = (icon: string) => socials.find((social) => social.icon === icon)!.href;
-const moreClass =
-  "mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white";
 ---
 
-<BaseLayout title={title} description={seoDescription}>
-  <main class="pt-16">
+<BaseLayout title={title} description={seoDescription} wide>
+  <main class="mx-auto max-w-5xl pt-16">
     <SectionIntro title={title} eyebrow={eyebrow}><Content /></SectionIntro>
 
     {
       tweets.length > 0 && (
-        <section id="twitter">
-          <SectionIntro title={twitter.title} />
-          <div class="grid gap-4">
-            {tweets.map((tweet) => <TweetEmbed tweet={tweet} />)}
-          </div>
-          <a class={moreClass} href={profile("x")} target="_blank" rel="noreferrer">
-            {twitter.linkLabel}
-            <Icon name="external" class="h-3.5 w-3.5" />
-          </a>
-        </section>
+        <Carousel title={twitter.title} moreHref={profile("x")} moreLabel={twitter.linkLabel} perView={3}>
+          {tweets.map((tweet) => <TweetEmbed tweet={tweet} />)}
+        </Carousel>
       )
     }
 
     {
       videos.length > 0 && (
-        <section id="youtube">
-          <SectionIntro title={youtube.title} />
-          <div class="grid gap-4">
-            {videos.map(({ title, url, hasNote, Note }) => (
-              <article class="rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 shadow-lg shadow-black/10">
-                <h3 class="text-lg font-semibold text-white sm:text-xl">{title}</h3>
-                {hasNote && (
-                  <div class="rich-text mt-3 flex flex-col gap-3 text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
-                    <Note />
-                  </div>
-                )}
-                <YouTubeEmbed url={url} title={title} />
-              </article>
-            ))}
-          </div>
-          <a class={moreClass} href={profile("youtube")} target="_blank" rel="noreferrer">
-            {youtube.linkLabel}
-            <Icon name="external" class="h-3.5 w-3.5" />
-          </a>
-        </section>
+        <Carousel title={youtube.title} moreHref={profile("youtube")} moreLabel={youtube.linkLabel} perView={2}>
+          {videos.map(({ title, url, hasNote, Note }) => (
+            <article class="rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 shadow-lg shadow-black/10">
+              <YouTubeEmbed url={url} title={title} class="" />
+              <h3 class="mt-4 text-lg font-semibold text-white">{title}</h3>
+              {hasNote && (
+                <div class="rich-text mt-3 flex flex-col gap-3 text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
+                  <Note />
+                </div>
+              )}
+            </article>
+          ))}
+        </Carousel>
       )
     }
   </main>
-  <ContactFooter />
+  <div class="mx-auto max-w-[632px]"><ContactFooter /></div>
 </BaseLayout>
