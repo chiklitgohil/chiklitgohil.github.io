@@ -63,6 +63,8 @@ const { Content } = await render(tweet);
         theme: "dark",
         dnt: true,
         align: "center",
+        // For a reply, leave out the tweet it replies to.
+        conversation: "none",
       });
       if (embedded) tweet.querySelector("blockquote")?.remove();
       else target.remove();
