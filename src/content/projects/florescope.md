@@ -1,5 +1,5 @@
 ---
-name: Florescope - The Harvest AI
+name: FloreScope - The Harvest AI
 role: CNN
 order: 6
 featured: false

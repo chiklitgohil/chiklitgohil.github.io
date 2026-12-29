@@ -13,6 +13,6 @@ details:
   - "Collaboration: Though I often worked under the guidance of a more experienced ML engineer, I contributed to debugging and improving the model's performance across different environmental conditions."
 ---
 
-During my internship, I worked on Florascope, a project aimed at using AI to identify diseases in potato plants. The idea began as a science fair prototype that recognized plant disease from image data. Seeing the potential impact for farmers, I expanded the project by collaborating with an experienced machine learning engineer to refine the model.
+During my internship, I worked on FloreScope, a project aimed at using AI to identify diseases in potato plants. The idea began as a science fair prototype that recognized plant disease from image data. Seeing the potential impact for farmers, I expanded the project by collaborating with an experienced machine learning engineer to refine the model.
 
 The goal was to build a machine learning model that could analyze potato plant images and detect diseases early, enabling timely interventions. By improving disease identification, we aimed to reduce crop loss and improve yields for potato farmers.
