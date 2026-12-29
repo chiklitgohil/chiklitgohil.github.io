@@ -1,39 +1,45 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactFooter from "@components/ContactFooter.astro";
+import PostList from "@components/PostList.astro";
 import ProfileIntro from "@components/ProfileIntro.astro";
 import ProjectCard from "@components/ProjectCard.astro";
+import SeeAll from "@components/SeeAll.astro";
 import SectionIntro from "@components/SectionIntro.astro";
 import WorkCard from "@components/WorkCard.astro";
-import { getEntry, render } from "astro:content";
-import { getProjects, getWork } from "../utils/content";
+import { render } from "astro:content";
+import { getHome, getPosts, getProjects, getWork } from "../utils/content";
 
-const home = (await getEntry("homePage", "home"))!;
+const home = await getHome();
 const { Content } = await render(home);
-const projects = (await getProjects()).filter(({ data }) => data.featured);
-const work = (await getWork()).filter(({ data }) => data.featured);
+const { projects: projectsText, work: workText, blog: blogText } = home.data;
+
+const [projects, work, posts] = await Promise.all([getProjects(), getWork(), getPosts()]);
+const featuredProjects = projects.filter(({ data }) => data.featured);
+const featuredWork = work.filter(({ data }) => data.featured);
+const latestPosts = posts.slice(0, 3);
 ---
 
 <BaseLayout>
   <main>
-    <ProfileIntro />
-
-    <section class="rich-text flex flex-col gap-3 text-base leading-7 text-zinc-300 sm:gap-4 sm:text-lg sm:leading-8">
-      <Content />
-    </section>
+    <ProfileIntro><Content /></ProfileIntro>
 
     <section id="projects">
-      <SectionIntro {...home.data.projects} href="/projects" />
-      <div class="grid gap-4">
-        {projects.map((project) => <ProjectCard project={project} />)}
-      </div>
+      <SectionIntro title={projectsText.title} description={projectsText.description} />
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      <SeeAll href="/projects" label={projectsText.linkLabel} shown={featuredProjects.length} total={projects.length} />
     </section>
 
     <section id="work">
-      <SectionIntro {...home.data.work} href="/work" />
-      <div class="grid gap-4">
-        {work.map((item) => <WorkCard item={item} />)}
-      </div>
+      <SectionIntro title={workText.title} description={workText.description} />
+      {featuredWork.map((item) => <WorkCard item={item} compact />)}
+      <SeeAll href="/work" label={workText.linkLabel} shown={featuredWork.length} total={work.length} />
+    </section>
+
+    <section id="blog">
+      <SectionIntro title={blogText.title} description={blogText.description} />
+      <PostList posts={latestPosts} heading="h3" />
+      <SeeAll href="/blog" label={blogText.linkLabel} shown={latestPosts.length} total={posts.length} />
     </section>
   </main>
   <ContactFooter />

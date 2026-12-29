@@ -1,0 +1,42 @@
+---
+/** The cartoon idea bulb on the profile photo. Size and place it with `class`. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["pointer-events-none overflow-visible", className]} viewBox="-10 -20 140 140" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 50L0 50M21 22L11 15M45 4L41 -7M75 4L79 -7M99 22L109 15M108 50L120 50" stroke="var(--color-accent)" stroke-width="7" />
+  <g stroke="#1c1917" stroke-width="5">
+    <path d="M60 16C40 16 26 31 26 49c0 13 7 20 13 28 3 4 5 8 5 12h32c0-4 2-8 5-12 6-8 13-15 13-28C94 31 80 16 60 16Z" fill="var(--color-accent)" />
+    <path d="M53 87 49 61l6 5 5-7 5 7 6-5-4 26" fill="none" stroke-width="4" />
+    <path d="M46 89h28v9H46zM50 98h20l-4 9H54z" fill="#d6d3d1" />
+  </g>
+  <path d="M37 47c1-10 7-17 16-19" fill="none" stroke="#fff" stroke-width="6" />
+  <path class="sparkle" d="M112 -10Q112 4 126 4Q112 4 112 18Q112 4 98 4Q112 4 112 -10Z" fill="#fff" />
+  <path class="sparkle later" d="M2 4Q2 14 12 14Q2 14 2 24Q2 14 -8 14Q2 14 2 4Z" fill="#fff" />
+  <path class="sparkle" d="M114 79Q114 88 123 88Q114 88 114 97Q114 88 105 88Q114 88 114 79Z" fill="#fff" />
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .later {
+      animation-delay: -1.2s;
+    }
+  }
+
+  @keyframes twinkle {
+    50% {
+      transform: scale(0.45);
+      opacity: 0.5;
+    }
+  }
+</style>

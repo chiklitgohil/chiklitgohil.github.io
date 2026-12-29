@@ -1,16 +1,14 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getCollection } from "astro:content";
 import { site } from "@data/site";
+import { getHome, getPosts } from "../utils/content";
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = await getPosts();
 
   return rss({
     title: `${site.name} | Blog`,
-    description: site.description,
+    description: (await getHome()).data.seoDescription,
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

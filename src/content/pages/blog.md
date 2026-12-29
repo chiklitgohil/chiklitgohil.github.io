@@ -1,6 +1,5 @@
 ---
 title: Blog
-eyebrow: Writing
 seoDescription: Markdown-powered writing by Chiklit Gohil.
 ---
 

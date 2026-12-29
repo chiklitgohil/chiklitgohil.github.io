@@ -1,28 +1,19 @@
 ---
 interface Props {
   title: string;
-  eyebrow?: string;
   /** Plain text. For Markdown, pass it as the slot instead. */
   description?: string;
-  href?: string;
-  linkLabel?: string;
+  /** The page's own title, rather than a section within it. */
+  page?: boolean;
 }
 
-const { title, eyebrow, description, href, linkLabel } = Astro.props;
+const { title, description, page = false } = Astro.props;
+const Heading = page ? "h1" : "h2";
+const textClass = "mt-2 max-w-(--measure) text-[17px] leading-7 text-stone-400";
 ---
 
-<div class="mb-5 mt-16 flex items-end justify-between gap-5 sm:mb-7 sm:mt-20">
-  <div>
-    {eyebrow && <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-yellow-300">{eyebrow}</p>}
-    <h2 class="text-xl font-semibold text-white sm:text-2xl">{title}</h2>
-    {description && <p class="mt-2 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">{description}</p>}
-    {Astro.slots.has("default") && <div class="rich-text mt-2 flex max-w-2xl flex-col gap-3 text-base leading-7 text-zinc-400 sm:text-lg"><slot /></div>}
-  </div>
-  {
-    href && linkLabel && (
-      <a class="hidden shrink-0 text-sm font-medium text-zinc-300 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white sm:inline" href={href}>
-        {linkLabel}
-      </a>
-    )
-  }
+<div class={page ? "pb-8 pt-8 sm:pb-10 sm:pt-16" : "mt-14 pb-6 sm:mt-20"}>
+  <Heading class:list={["font-semibold tracking-tight text-stone-50", page ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"]}>{title}</Heading>
+  {description && <p class={textClass}>{description}</p>}
+  {Astro.slots.has("default") && <div class:list={["rich-text flex flex-col gap-3", textClass]}><slot /></div>}
 </div>

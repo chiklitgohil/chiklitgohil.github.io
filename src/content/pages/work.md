@@ -1,6 +1,5 @@
 ---
 title: Work
-eyebrow: Experience
 seoDescription: Work experience by Chiklit Gohil.
 ---
 

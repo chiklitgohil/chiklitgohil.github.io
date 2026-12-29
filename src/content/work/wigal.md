@@ -11,9 +11,6 @@ details:
   - I worked on performance improvements for a site that initially had slow load times because of bulky images and unoptimized code.
   - I added lazy loading for images and minified CSS and JavaScript to improve load speed.
   - Working with the design team and school staff helped me align technical decisions with real user needs.
-  - A fellow team member helped me understand Wigal's standards and guided me through tricky issues, reinforcing how important communication is in a team.
-  - The internship deepened my passion for web development and gave me a clearer direction toward becoming a full-stack developer.
-  - It also gave me a solid understanding of how tech teams work, which I am excited to apply in future projects.
 ---
 
 My role was all about diving into web development. I was hands-on with developing and maintaining the company's website, debugging issues, and teaming up with the design crew to roll out new features.

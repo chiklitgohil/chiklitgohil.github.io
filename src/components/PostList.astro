@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../utils/date";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  heading: "h2" | "h3";
+}
+
+const { posts, heading: Heading } = Astro.props;
+---
+
+{
+  posts.map(({ id, data }) => (
+    <article class="grid gap-x-10 gap-y-1 border-t border-stone-700 py-6 sm:grid-cols-[11rem_minmax(0,1fr)]">
+      <time class="text-[15px] leading-7 text-stone-400" datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+      <div class="max-w-(--measure)">
+        <Heading class="text-xl font-semibold"><a class="link tap" href={`/blog/${id}/`}>{data.title}</a></Heading>
+        <p class="mt-2 text-[17px] leading-7 text-stone-300">{data.description}</p>
+      </div>
+    </article>
+  ))
+}

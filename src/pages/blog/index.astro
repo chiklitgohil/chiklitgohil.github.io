@@ -1,41 +1,22 @@
 ---
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ContactFooter from "@components/ContactFooter.astro";
-import Icon from "@components/Icon.astro";
 import SectionIntro from "@components/SectionIntro.astro";
-import TagList from "@components/TagList.astro";
-import { formatDate } from "../../utils/date";
+import PostList from "@components/PostList.astro";
+import { getPosts } from "../../utils/content";
 
 const page = (await getEntry("pages", "blog"))!;
-const { title, eyebrow, seoDescription } = page.data;
+const { title, seoDescription } = page.data;
 const { Content } = await render(page);
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const posts = await getPosts();
 ---
 
 <BaseLayout title={title} description={seoDescription}>
-  <main class="pt-16">
-    <SectionIntro title={title} eyebrow={eyebrow}><Content /></SectionIntro>
-    <div class="grid gap-4">
-      {
-        posts.map((post) => (
-          <a class="group rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 transition-colors hover:border-yellow-300/70 sm:p-5" href={`/blog/${post.id}/`}>
-            <div class="flex items-start justify-between gap-5">
-              <div>
-                <time class="text-sm text-yellow-300" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-                <h2 class="mt-2 text-xl font-semibold text-white">{post.data.title}</h2>
-                <p class="mt-2 text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">{post.data.description}</p>
-              </div>
-              <Icon name="arrow-right" class="mt-1 h-4 w-4 shrink-0 text-zinc-500 transition-all group-hover:translate-x-0.5 group-hover:text-yellow-300" />
-            </div>
-            <TagList tags={post.data.tags} />
-          </a>
-        ))
-      }
-    </div>
+  <main>
+    <SectionIntro title={title} page><Content /></SectionIntro>
+    <PostList posts={posts} heading="h2" />
   </main>
   <ContactFooter />
 </BaseLayout>

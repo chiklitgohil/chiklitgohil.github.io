@@ -8,6 +8,7 @@ technologies: [Python, SQLite]
 # website: https://example.com
 # github: https://github.com/chiklitgohil/project
 # video: https://www.youtube.com/watch?v=Ok10ytM7dyk
+# image: ./my-project.png # screenshot next to this file, used when there is no video
 # draft: true
 ---
 

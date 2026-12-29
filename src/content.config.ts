@@ -33,7 +33,7 @@ const blog = defineCollection({
 /** The Markdown body is the description on the card. */
 const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
-  schema: z.strictObject({
+  schema: ({ image }) => z.strictObject({
     name: z.string(),
     role: z.string(),
     /** Position in the list, lowest first. */
@@ -44,6 +44,8 @@ const projects = defineCollection({
     website: z.url().optional(),
     github: z.url().optional(),
     video: youtubeLink.optional(),
+    /** Screenshot, shown when there is no video. */
+    image: image().optional(),
     draft,
   }),
 });
@@ -88,34 +90,56 @@ const videos = defineCollection({
 
 const pageHeader = {
   title: z.string(),
-  eyebrow: z.string(),
   /** Shown in search results and link previews. */
   seoDescription: z.string().optional(),
 };
 
 /** Headings, with the Markdown body as the intro text. */
 const pages = defineCollection({
-  loader: glob({ pattern: "{projects,work,blog,contact}.md", base: "./src/content/pages" }),
+  loader: glob({ pattern: "{projects,work,blog}.md", base: "./src/content/pages" }),
   schema: z.strictObject(pageHeader),
 });
 
 const homeSection = z.strictObject({
   title: z.string(),
-  eyebrow: z.string(),
-  description: z.string(),
+  description: z.string().optional(),
   linkLabel: z.string(),
 });
 
 const homePage = defineCollection({
   loader: glob({ pattern: "home.md", base: "./src/content/pages" }),
-  schema: z.strictObject({ projects: homeSection, work: homeSection }),
+  schema: ({ image }) =>
+    z.strictObject({
+      subtitle: z.string(),
+      /** Shown in search results and link previews. */
+      seoDescription: z.string(),
+      /** Picture shown when a page is shared. Visitors never download it. */
+      linkPreview: image(),
+      projects: homeSection,
+      work: homeSection,
+      blog: homeSection,
+    }),
 });
 
-const postsSection = z.strictObject({ title: z.string(), linkLabel: z.string() });
+/** The Markdown body is the text above the links at the bottom of every page. */
+const contactPage = defineCollection({
+  loader: glob({ pattern: "contact.md", base: "./src/content/pages" }),
+  schema: ({ image }) =>
+    z.strictObject({
+      title: z.string(),
+      email: z.email(),
+      links: z.array(z.strictObject({ label: z.string(), url: z.url(), /** Also show under the name on the homepage. */ top: z.boolean().default(false) })),
+      photo: image().optional(),
+      /** What the photo shows or says, for people who cannot see it. */
+      photoAlt: z.string().optional(),
+    }).refine(({ photo, photoAlt }) => !photo || photoAlt, { error: "Add photoAlt: a short text saying what the photo shows.", path: ["photoAlt"] }),
+});
+
+const postsSection = z.strictObject({ title: z.string(), linkLabel: z.string(), linkUrl: z.url() });
 
 const postsPage = defineCollection({
   loader: glob({ pattern: "posts.md", base: "./src/content/pages" }),
   schema: z.strictObject({ ...pageHeader, twitter: postsSection, youtube: postsSection }),
 });
 
-export const collections = { blog, projects, work, tweets, videos, pages, homePage, postsPage };
+export const collections = { blog, projects, work, tweets, videos, pages, homePage, contactPage, postsPage };

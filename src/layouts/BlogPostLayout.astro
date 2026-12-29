@@ -1,6 +1,8 @@
 ---
 import type { ImageMetadata, MarkdownHeading } from "astro";
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
+import ContactFooter from "@components/ContactFooter.astro";
 import TagList from "@components/TagList.astro";
 import { formatDate } from "../utils/date";
 
@@ -11,35 +13,39 @@ interface Props {
   tags?: string[];
   headings?: MarkdownHeading[];
   cover?: ImageMetadata;
+  newer?: CollectionEntry<"blog">;
+  older?: CollectionEntry<"blog">;
 }
 
-const { title, description, date, tags = [], headings = [], cover } = Astro.props;
+const { title, description, date, tags = [], headings = [], cover, newer, older } = Astro.props;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
-<BaseLayout title={title} description={description} wide image={cover} type="article" publishedTime={date}>
-  <main class="mx-auto grid max-w-6xl gap-10 pt-16 lg:grid-cols-[minmax(0,760px)_220px]">
+<BaseLayout title={title} description={description} image={cover} type="article" publishedTime={date}>
+  <main class="grid gap-16 pt-8 sm:pt-16 lg:grid-cols-[minmax(0,var(--measure))_1fr]">
     <article class="min-w-0">
-      <a class="text-sm font-medium text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white" href="/blog">
-        Back to blog
-      </a>
-      <header class="mt-6 border-b border-zinc-800 pb-8">
-        <time class="text-sm text-yellow-300" datetime={date.toISOString()}>{formatDate(date)}</time>
-        <h1 class="mt-3 text-4xl font-bold leading-tight text-white sm:text-5xl">{title}</h1>
-        <p class="mt-4 text-lg leading-8 text-zinc-300">{description}</p>
-        <TagList tags={tags} class="mt-5" />
+      <header class="pb-6">
+        <h1 class="text-3xl font-semibold leading-tight tracking-tight text-stone-50 sm:text-4xl">{title}</h1>
+        <p class="mt-3 text-lg leading-8 text-stone-300">{description}</p>
+        <p class="mt-3 text-[15px] text-stone-400"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+        <TagList tags={tags} class="mt-1" />
       </header>
-      <div class="prose-lite mt-8">
+      <div class="prose-lite">
         <slot />
       </div>
+      <nav class="mt-14 flex flex-col gap-3 border-t border-stone-700 pt-6 text-[17px] text-stone-400" aria-label="More posts">
+        {newer && <p>Newer: <a class="link tap" href={`/blog/${newer.id}/`}>{newer.data.title}</a></p>}
+        {older && <p>Older: <a class="link tap" href={`/blog/${older.id}/`}>{older.data.title}</a></p>}
+        <p><a class="link tap" href="/blog">All posts</a></p>
+      </nav>
     </article>
     {
       toc.length > 0 && (
-        <aside class="sticky top-24 hidden h-fit rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 lg:block">
-          <p class="text-sm font-semibold text-white">On this page</p>
-          <nav class="mt-3 flex flex-col gap-2 text-sm text-zinc-400">
+        <aside class="sticky top-8 hidden h-fit max-w-56 justify-self-end lg:block">
+          <p class="text-sm font-semibold text-stone-50">On this page</p>
+          <nav class="mt-3 flex flex-col gap-2 text-sm text-stone-400" aria-label="On this page">
             {toc.map((heading) => (
-              <a class={heading.depth === 3 ? "pl-3 transition-colors hover:text-white" : "transition-colors hover:text-white"} href={`#${heading.slug}`}>
+              <a class:list={["transition-colors hover:text-stone-50", heading.depth === 3 && "pl-3"]} href={`#${heading.slug}`}>
                 {heading.text}
               </a>
             ))}
@@ -48,4 +54,5 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
       )
     }
   </main>
+  <ContactFooter />
 </BaseLayout>

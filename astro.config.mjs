@@ -24,6 +24,10 @@ export default defineConfig({
       fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
     },
   ],
+  // The CSS is small enough to ship inside each page, which saves a request.
+  build: { inlineStylesheets: "always" },
+  // The default theme's comments are too faint to read.
+  markdown: { shikiConfig: { theme: "github-dark-high-contrast" } },
   vite: {
     plugins: [tailwindcss()],
   },

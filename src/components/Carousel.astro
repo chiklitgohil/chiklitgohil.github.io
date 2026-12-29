@@ -4,8 +4,6 @@
  * Each direct child of the slot is one card. The buttons only show when the
  * cards do not all fit.
  */
-import Icon from "./Icon.astro";
-
 interface Props {
   title: string;
   moreHref: string;
@@ -16,25 +14,25 @@ interface Props {
 
 const { title, moreHref, moreLabel, perView } = Astro.props;
 const buttonClass =
-  "cursor-pointer rounded-full border border-zinc-700 bg-zinc-800 p-2.5 text-zinc-200 transition-colors hover:border-yellow-300/70 hover:text-white disabled:cursor-default disabled:border-zinc-800 disabled:text-zinc-600";
+  "cursor-pointer rounded-md border border-stone-500 grid size-11 place-items-center text-stone-200 transition-colors hover:border-stone-300 hover:text-stone-50 disabled:cursor-default disabled:border-stone-700 disabled:text-stone-600";
 ---
 
-<section class="mt-14 sm:mt-16" data-carousel>
+<section class="mt-6 not-first:mt-14 sm:mt-10" data-carousel>
   <div class="mb-5 flex min-h-10 items-center justify-between gap-5">
-    <h2 class="text-xl font-semibold text-white sm:text-2xl">{title}</h2>
+    <h2 class="text-2xl font-semibold tracking-tight text-stone-50">{title}</h2>
     <div class="flex gap-2" data-buttons hidden>
       <button type="button" class={buttonClass} data-step="-1" aria-label={`Previous on ${title}`}>
-        <Icon name="arrow-right" class="h-4 w-4 rotate-180" />
+        <span aria-hidden="true">←</span>
       </button>
       <button type="button" class={buttonClass} data-step="1" aria-label={`Next on ${title}`}>
-        <Icon name="arrow-right" class="h-4 w-4" />
+        <span aria-hidden="true">→</span>
       </button>
     </div>
   </div>
 
   <div
     class:list={[
-      "flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-smooth rounded-xl [scrollbar-width:none] motion-reduce:scroll-auto",
+      "flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-smooth rounded-md [scrollbar-width:none] motion-reduce:scroll-auto",
       "*:w-[88%] *:shrink-0 *:snap-start sm:*:w-[calc((100%-1rem)/2)]",
       perView === 3 && "lg:*:w-[calc((100%-2rem)/3)]",
     ]}
@@ -46,9 +44,8 @@ const buttonClass =
     <slot />
   </div>
 
-  <a class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 underline decoration-zinc-600 underline-offset-4 transition-colors hover:text-white" href={moreHref} target="_blank" rel="noreferrer">
+  <a class="link tap mt-5 text-[15px]" href={moreHref} target="_blank" rel="noreferrer">
     {moreLabel}
-    <Icon name="external" class="h-3.5 w-3.5" />
   </a>
 </section>
 

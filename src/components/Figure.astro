@@ -23,12 +23,12 @@ type Props = {
 const { width = 100, caption } = Astro.props;
 const items: Item[] = Astro.props.images ?? [{ src: Astro.props.src!, alt: Astro.props.alt! }];
 
-// Largest image generated: enough for the 760px column on 2x screens.
-const MAX_WIDTH = 1600;
+// Largest image generated: enough for the 592px column on 2x screens.
+const MAX_WIDTH = 1200;
 
-// Article column is at most 760px wide (BlogPostLayout); size each image to its share of it.
+// Article column is at most 592px wide (BlogPostLayout); size each image to its share of it.
 const share = width / items.length;
-const sizes = `(min-width: 760px) ${Math.round(7.6 * share)}px, ${Math.round(share)}vw`;
+const sizes = `(min-width: 640px) ${Math.round(5.92 * share)}px, ${Math.round(share)}vw`;
 ---
 
 <figure class="mx-auto" style={`width: ${width}%`}>
@@ -39,7 +39,7 @@ const sizes = `(min-width: 760px) ${Math.round(7.6 * share)}px, ${Math.round(sha
           src={item.src}
           alt={item.alt}
           width={Math.min(MAX_WIDTH, item.src.width)}
-          widths={[480, 800, 1200, MAX_WIDTH]}
+          widths={[480, 800, MAX_WIDTH]}
           sizes={sizes}
           class="h-full w-full object-cover"
         />

@@ -10,7 +10,6 @@ import ContactFooter from "@components/ContactFooter.astro";
 import SectionIntro from "@components/SectionIntro.astro";
 import TweetEmbed from "@components/TweetEmbed.astro";
 import YouTubeEmbed from "@components/YouTubeEmbed.astro";
-import { socials } from "@data/site";
 import { getTweets, getVideos, hasPosts } from "../../utils/content";
 
 export async function getStaticPaths() {
@@ -19,22 +18,21 @@ export async function getStaticPaths() {
 
 const page = (await getEntry("postsPage", "posts"))!;
 const { Content } = await render(page);
-const { title, eyebrow, seoDescription, twitter, youtube } = page.data;
+const { title, seoDescription, twitter, youtube } = page.data;
 
 const tweets = await getTweets();
 const videos = await Promise.all(
   (await getVideos()).map(async (video) => ({ ...video.data, hasNote: !!video.body?.trim(), Note: (await render(video)).Content })),
 );
-const profile = (icon: string) => socials.find((social) => social.icon === icon)!.href;
 ---
 
-<BaseLayout title={title} description={seoDescription} wide>
-  <main class="mx-auto max-w-5xl pt-16">
-    <SectionIntro title={title} eyebrow={eyebrow}><Content /></SectionIntro>
+<BaseLayout title={title} description={seoDescription}>
+  <main>
+    <SectionIntro title={title} page><Content /></SectionIntro>
 
     {
       tweets.length > 0 && (
-        <Carousel title={twitter.title} moreHref={profile("x")} moreLabel={twitter.linkLabel} perView={3}>
+        <Carousel title={twitter.title} moreHref={twitter.linkUrl} moreLabel={twitter.linkLabel} perView={3}>
           {tweets.map((tweet) => <TweetEmbed tweet={tweet} />)}
         </Carousel>
       )
@@ -42,13 +40,13 @@ const profile = (icon: string) => socials.find((social) => social.icon === icon)
 
     {
       videos.length > 0 && (
-        <Carousel title={youtube.title} moreHref={profile("youtube")} moreLabel={youtube.linkLabel} perView={2}>
+        <Carousel title={youtube.title} moreHref={youtube.linkUrl} moreLabel={youtube.linkLabel} perView={2}>
           {videos.map(({ title, url, hasNote, Note }) => (
-            <article class="rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 shadow-lg shadow-black/10">
+            <article class="flex flex-col">
               <YouTubeEmbed url={url} title={title} class="" />
-              <h3 class="mt-4 text-lg font-semibold text-white">{title}</h3>
+              <h3 class="mt-3 text-lg font-semibold text-stone-50">{title}</h3>
               {hasNote && (
-                <div class="rich-text mt-3 flex flex-col gap-3 text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
+                <div class="rich-text mt-3 flex flex-col gap-3 text-sm leading-6 text-stone-300 sm:text-base sm:leading-7">
                   <Note />
                 </div>
               )}
@@ -58,5 +56,5 @@ const profile = (icon: string) => socials.find((social) => social.icon === icon)
       )
     }
   </main>
-  <div class="mx-auto max-w-[632px]"><ContactFooter /></div>
+  <ContactFooter />
 </BaseLayout>

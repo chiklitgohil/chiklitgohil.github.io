@@ -1,0 +1,21 @@
+---
+/** Ends a shortened list, where a reader who wants more will be. */
+interface Props {
+  href: string;
+  label: string;
+  shown: number;
+  total: number;
+}
+
+const { href, label, shown, total } = Astro.props;
+---
+
+{
+  total > shown && (
+    <div class="border-t border-stone-700 pt-6">
+      <a class="inline-flex items-center gap-2 rounded-md border border-stone-500 px-4 py-2.5 text-base font-medium text-stone-50 transition-colors hover:border-stone-300 hover:bg-stone-800" href={href}>
+        {label} ({total}) <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  )
+}

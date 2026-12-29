@@ -1,44 +1,37 @@
 ---
-import Icon from "./Icon.astro";
 import TagList from "./TagList.astro";
 import { render, type CollectionEntry } from "astro:content";
 
 interface Props {
   item: CollectionEntry<"work">;
+  /** Only the heading line, for the homepage. */
+  compact?: boolean;
 }
 
-const { item } = Astro.props;
+const { item, compact = false } = Astro.props;
 const { title, type, location, period, technologies, details } = item.data;
 const { Content } = await render(item);
 ---
 
-<article class="rounded-xl border border-zinc-700/60 bg-zinc-800/70 p-4 shadow-lg shadow-black/10 sm:p-5">
-  <div class="flex flex-col gap-2 text-xs uppercase tracking-[0.16em] text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-    <span>{location}</span>
-    <span>{period}</span>
+<article class="grid gap-x-10 gap-y-1 border-t border-stone-700 py-5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+  <p class="text-[15px] leading-7 text-stone-400">{period}</p>
+  <div>
+    <h3 class="text-lg font-semibold text-stone-50">{title}</h3>
+    <p class="mt-0.5 text-[15px] text-stone-400">{type}, {location}</p>
+    {
+      !compact && (
+        <>
+          <div class="rich-text mt-4 flex max-w-(--measure) flex-col gap-3 text-[17px] leading-7 text-stone-300">
+            <Content />
+          </div>
+          {details.length > 0 && (
+            <ul class="mt-4 max-w-(--measure) list-disc space-y-2 pl-5 text-[17px] leading-7 text-stone-300 marker:text-stone-500">
+              {details.map((detail) => <li>{detail}</li>)}
+            </ul>
+          )}
+          <TagList tags={technologies} class="mt-4 pb-3" />
+        </>
+      )
+    }
   </div>
-  <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-    <h3 class="text-lg font-semibold text-white sm:text-xl">{title}</h3>
-    <span class="w-fit rounded-full bg-zinc-700 px-2.5 py-1 text-xs font-medium leading-none text-zinc-200">
-      {type}
-    </span>
-  </div>
-  <div class="rich-text mt-4 flex flex-col gap-3 text-sm leading-6 text-zinc-300 sm:text-base sm:leading-7">
-    <Content />
-  </div>
-  <TagList tags={technologies} />
-
-  {
-    details.length > 0 && (
-      <details class="group mt-5 rounded-lg border border-zinc-700/60 bg-zinc-900/60">
-        <summary class="flex cursor-pointer items-center justify-between gap-4 px-4 py-3 text-sm font-medium text-zinc-200">
-          Detailed experience
-          <Icon name="chevron" class="h-4 w-4 transition-transform group-open:rotate-180" />
-        </summary>
-        <ul class="space-y-3 border-t border-zinc-700/60 px-4 py-4 text-sm leading-6 text-zinc-300">
-          {details.map((detail) => <li class="pl-4 before:-ml-4 before:mr-2 before:text-yellow-300 before:content-['-']">{detail}</li>)}
-        </ul>
-      </details>
-    )
-  }
 </article>

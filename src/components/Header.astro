@@ -1,132 +1,34 @@
 ---
-import Icon from "./Icon.astro";
-import { navItems, site } from "@data/site";
-import { hasPosts } from "../utils/content";
+import { navItems } from "@data/site";
+import { getContact, hasPosts } from "../utils/content";
 
+const { email } = (await getContact()).data;
 const showPosts = await hasPosts();
 const items = navItems.filter((item) => item.href !== "/posts" || showPosts);
-// Six links only fit with tighter spacing, and only from the md breakpoint up.
-const compact = items.length > 5;
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+const linkClass = "py-2.5 text-stone-400 transition-colors hover:text-stone-50 aria-[current]:text-stone-50 aria-[current]:underline decoration-accent decoration-[1.5px] underline-offset-[6px]";
 ---
 
-<header class="sticky top-0 z-50 pt-5">
-  <nav class="mx-auto flex min-h-12 max-w-[760px] items-center justify-between gap-5 rounded-3xl border border-zinc-700/50 bg-zinc-800/95 px-5 text-base text-zinc-400 shadow-xl shadow-black/20 backdrop-blur-sm sm:px-6">
-    <button
-      id="mobile-menu-open"
-      type="button"
-      class:list={["flex cursor-pointer items-center py-3 transition-colors hover:text-zinc-100", compact ? "md:hidden" : "sm:hidden"]}
-      aria-label="Open navigation"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-    >
-      <Icon name="menu" class="h-[18px] w-[18px]" />
-    </button>
-
-    <div class:list={["hidden items-center", compact ? "gap-4 md:flex" : "gap-6 sm:flex"]}>
-      {
-        items.map((item) => (
-          <a
-            class:list={["relative flex items-center gap-2 py-3 pr-1 text-sm transition-colors hover:text-zinc-100", !compact && "sm:text-base"]}
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-          >
-            <Icon name={item.icon} class="h-4 w-4" />
+<header class="pt-3 sm:pt-7">
+  <nav class="flex items-center justify-between gap-x-1.5 text-[clamp(0.75rem,3.9vw,0.9375rem)] sm:justify-start sm:gap-x-6 sm:text-base" aria-label="Main">
+    {
+      items.map((item) => (
+        item.href.startsWith("/") ? (
+          <a class={linkClass} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
             {item.label}
-            {isActive(item.href) && (
-              <span class="absolute -bottom-px left-0 right-0 h-px bg-linear-to-r from-zinc-400/0 via-zinc-300/60 to-zinc-400/0" />
-            )}
           </a>
-        ))
-      }
-    </div>
-
-    <a
-      class:list={["relative flex items-center gap-2 whitespace-nowrap py-3 pr-1 text-sm transition-colors hover:text-zinc-100", !compact && "sm:text-base"]}
-      href={`mailto:${site.email}`}
-    >
-      <Icon name="message" class="h-4 w-4" />
-      Say Hi
-      <span class="absolute -bottom-px left-0 right-0 h-px bg-linear-to-r from-yellow-300/0 via-yellow-300/60 to-yellow-300/0"></span>
-    </a>
+        ) : (
+          <a class:list={[linkClass, "whitespace-nowrap"]} href={item.href} target="_blank" rel="noreferrer">
+            {item.label}
+            <svg class="ml-[0.25em] inline size-[0.6em] align-baseline" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 9 9 1M3 1h6v6" /></svg>
+            <span class="sr-only">(opens another site)</span>
+          </a>
+        )
+      ))
+    }
+    <a class:list={[linkClass, "hidden sm:ml-auto sm:block"]} href={`mailto:${email}`}>Say hi</a>
   </nav>
-
-  <div
-    id="mobile-menu"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Navigation"
-    class="fixed inset-0 z-[60] hidden bg-zinc-950/95 px-6 py-6 text-zinc-100 backdrop-blur-sm"
-  >
-    <button
-      id="mobile-menu-close"
-      type="button"
-      class="mb-12 flex cursor-pointer rounded-xl border border-zinc-700 p-3 text-zinc-300 transition-colors hover:text-white"
-      aria-label="Close navigation"
-    >
-      <Icon name="close" class="h-5 w-5" />
-    </button>
-    <div class="flex flex-col gap-5">
-      {
-        items.map((item) => (
-          <a class="flex items-center gap-3 text-2xl font-semibold" href={item.href}>
-            <Icon name={item.icon} class="h-6 w-6 text-yellow-300" />
-            {item.label}
-          </a>
-        ))
-      }
-      <a class="flex items-center gap-3 text-2xl font-semibold" href="/#contact">
-        <Icon name="mail" class="h-6 w-6 text-yellow-300" />
-        Contact
-      </a>
-    </div>
-  </div>
 </header>
-
-<script>
-  const menu = document.getElementById("mobile-menu");
-  const openButton = document.getElementById("mobile-menu-open");
-  const closeButton = document.getElementById("mobile-menu-close");
-  const links = menu?.querySelectorAll("a") ?? [];
-
-  function isOpen() {
-    return !!menu && !menu.classList.contains("hidden");
-  }
-
-  function setMenu(open: boolean) {
-    menu?.classList.toggle("hidden", !open);
-    openButton?.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
-    (open ? closeButton : openButton)?.focus();
-  }
-
-  openButton?.addEventListener("click", () => setMenu(true));
-  closeButton?.addEventListener("click", () => setMenu(false));
-  links.forEach((link) => link.addEventListener("click", () => setMenu(false)));
-
-  document.addEventListener("keydown", (event) => {
-    if (!menu || !isOpen()) return;
-
-    if (event.key === "Escape") {
-      setMenu(false);
-      return;
-    }
-
-    // Keep keyboard focus inside the open menu.
-    if (event.key === "Tab") {
-      const focusable = menu.querySelectorAll<HTMLElement>("a, button");
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-  });
-</script>

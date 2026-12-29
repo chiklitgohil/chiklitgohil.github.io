@@ -7,8 +7,6 @@ order: 1
 featured: true
 technologies: [Python, TensorFlow / Keras, Excel, Postman]
 details:
-  - The project began as an idea I developed for a science fair competition, where I presented the first prototype.
-  - I expanded the project after the competition by collaborating with an experienced machine learning engineer.
   - "Data collection and preprocessing: I gathered and cleaned large datasets of healthy and diseased potato plant images for training and testing."
   - "Feature engineering: I collaborated on extracting useful visual patterns, textures, and discoloration indicators from the images."
   - "Model training: I assisted in training convolutional neural networks to classify diseases such as late blight, early blight, and other common potato crop infections."

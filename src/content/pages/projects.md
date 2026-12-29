@@ -1,6 +1,5 @@
 ---
 title: Projects
-eyebrow: Builds
 seoDescription: Projects by Chiklit Gohil.
 ---
 
