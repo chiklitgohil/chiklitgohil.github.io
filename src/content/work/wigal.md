@@ -2,7 +2,7 @@
 title: Frontend Web Developer at Wigal
 type: Internship
 location: Ghana, Greater Accra Region
-period: Dec 2023 - Jan 2023
+period: Dec 2023 - Jan 2024
 order: 4
 featured: false
 technologies: [HTML/CSS, JavaScript, Tailwind, Bootstrap]

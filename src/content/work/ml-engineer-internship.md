@@ -1,5 +1,5 @@
 ---
-title: Overshadowed By an ML Engineer
+title: Machine Learning Intern
 type: Internship
 location: India, Gujarat
 period: July 2024 - Sep 2024
