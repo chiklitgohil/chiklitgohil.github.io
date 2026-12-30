@@ -1,0 +1,35 @@
+---
+/** Forwards to the notes site. Used by /notes, and by /garden so old links keep working. */
+import { navItems } from "@data/site";
+
+const { href } = navItems.find((item) => item.label === "Notes")!;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes | Chiklit Gohil</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${href}`} />
+    <script is:inline define:vars={{ href }}>
+      location.replace(href);
+    </script>
+    <style>
+      body {
+        margin: 2rem;
+        background: #1c1917;
+        color: #d6d3d1;
+        font-family: system-ui, sans-serif;
+      }
+
+      a {
+        color: #fafaf9;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Opening <a href={href}>my notes</a>.</p>
+  </body>
+</html>

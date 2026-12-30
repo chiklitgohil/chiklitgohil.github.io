@@ -8,8 +8,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // /garden is only a redirect to the Digital Garden.
-      filter: (page) => !page.includes("/garden"),
+      // Both only forward to the notes site.
+      filter: (page) => !/\/(notes|garden)\/?$/.test(page),
     }),
   ],
   // Self-hosted at build time: no request to Google Fonts from visitors' browsers.

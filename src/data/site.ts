@@ -12,5 +12,5 @@ export const navItems = [
   // Hidden until src/content/posts has a published tweet or video.
   { label: "Posts", href: "/posts" },
   // A link to another site gets an arrow in the menu.
-  { label: "Resources", href: "https://chiklit-knowledge-base.vercel.app/" },
+  { label: "Notes", href: "https://chiklit-knowledge-base.vercel.app/" },
 ];
