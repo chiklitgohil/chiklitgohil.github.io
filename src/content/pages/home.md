@@ -6,11 +6,11 @@ linkPreview: ./link-preview.jpg
 # The lists shown on the homepage. Each link appears when there is more to see. The bio is the text below the dashes.
 projects:
   title: Projects
-  description: Welcome to the things I have been tinkering with.
+  description: Some of these began as a grievance. The others began as a deadline.
   linkLabel: All projects
 work:
   title: Work
-  description: A mix of internships, freelance projects, and hands-on web and AI work.
+  description: "So far: websites, clients and diseased potatoes."
   linkLabel: Full work history
 blog:
   title: Writing

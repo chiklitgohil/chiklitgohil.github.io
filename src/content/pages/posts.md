@@ -11,4 +11,4 @@ youtube:
   linkUrl: https://www.youtube.com/@chiklitgohil
 ---
 
-A few tweets and videos I picked out.
+Things that fit in a tweet, and things that needed a camera.

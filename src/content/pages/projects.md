@@ -3,4 +3,4 @@ title: Projects
 seoDescription: Projects by Chiklit Gohil.
 ---
 
-A fuller look at the websites, experiments, and AI-adjacent projects I have worked on.
+Everything I have built and am still willing to admit to.

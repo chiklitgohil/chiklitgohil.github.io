@@ -3,4 +3,4 @@ title: Work
 seoDescription: Work experience by Chiklit Gohil.
 ---
 
-Internships and freelance work that shaped how I think about products, clients, teams, and code.
+I have built websites for a steel company, a psychology practice and my own school, and helped teach a computer to look at potatoes.
